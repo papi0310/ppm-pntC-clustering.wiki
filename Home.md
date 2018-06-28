@@ -59,28 +59,32 @@ fasta_path is the folder containing fasta sequences for either complete, contig,
 
 **python filter_closest.py <protein_distances_file> <output_filename>**
 
-11. Run ppm_gcf_wp_check_distances.py in order to filter out any ppm without the ppm motif (cross-referencing with the sequences file previously filtered for ppm containing the motif).
+11. Run python filter_no_closest.py to retrieve all the distances that are ≤ 10 genes apart. This is without filtering for the closest match in each pair. 
+
+**python filter_no_closest.py <protein_distances_file> <output_filename>**
+
+12. Run ppm_gcf_wp_check_distances.py in order to filter out any ppm without the ppm motif (cross-referencing with the sequences file previously filtered for ppm containing the motif).
 
 **python ppm_gcf_wp_check_distances.py <sequences_file_with_gcf> <filter_closest_file> <output_filename>**
 
-12. Run nr_distances.py in order to filter the distances file created as output from filter_closest.py for non-redundant genomes.
+13. Run nr_distances.py in order to filter the distances file created as output from filter_closest.py for non-redundant genomes.
 
 **python nr_distances.py <NR_Genome_list> <filter_closest_file> <output_filename>**
 
-13. Run functions.py in order to retrieve corresponding Pfams for the genes in our neighbourhood using our distance file. We use the distances file in order to establish the pairs of genes we would like included in our neighbourhoods (in our case, ppm and pntC that are no more than 10 genes apart). The gene identifiers from our distances file are used to determine their position in the genome (/research/gmh/GENOME_DB/gff-{}) and genes in between our two genes of interest, and around our two genes of interest are included in our neighbourhood. The boundaries to include on either side of the two genes may be specified (in our case, 10 genes on either side).
+14. Run functions.py in order to retrieve corresponding Pfams for the genes in our neighbourhood using our distance file. We use the distances file in order to establish the pairs of genes we would like included in our neighbourhoods (in our case, ppm and pntC that are no more than 10 genes apart). The gene identifiers from our distances file are used to determine their position in the genome (/research/gmh/GENOME_DB/gff-{}) and genes in between our two genes of interest, and around our two genes of interest are included in our neighbourhood. The boundaries to include on either side of the two genes may be specified (in our case, 10 genes on either side).
 
 **python functions.py <filter_closest_distances_file> --dist 10 --fill_between > output_filename**
 
-14. Run functions_nr_check.py to filter the functions file to only include neighbourhoods of non-redundant genomes.
+15. Run functions_nr_check.py to filter the functions file to only include neighbourhoods of non-redundant genomes.
 
 **python function_nr_check.py <NR_Genomes_list> <functions_output_file> <output_filename>**
 
-15. Run function_frequency_pngc_ppm_all_genome.py to calculate Jaccard coefficients (or distances) based on the functions output file. There are two outputs: (1) a sorted list of Jaccard coefficients (or distances) and (2) a file showing the Pfam family frequency and list of retrieved Pfam families for each neighbourhood. Alternatively, function_frequency_pngc_ppm.py can be run if you would like only non-redundant genomes to be considered.
+16. Run function_frequency_pngc_ppm_all_genome.py to calculate Jaccard coefficients (or distances) based on the functions output file. There are two outputs: (1) a sorted list of Jaccard coefficients (or distances) and (2) a file showing the Pfam family frequency and list of retrieved Pfam families for each neighbourhood. Alternatively, function_frequency_pngc_ppm.py can be run if you would like only non-redundant genomes to be considered.
 
 **python function_frequency_pngc_ppm_all_genome.py <functions_output_file>**
 
-16. Run function_matrix_all_genome.py to create a Jaccard matrix (based on Jaccard distances). There are two output files to this program: (1) a Jaccard matrix of distances, (2) a table showing the intersection, union, and calculation of Jaccard distances for each neighbourhood set. Alternatively, function_matrix.py can be run if you would like only non-redundant genomes to be considered.
+17. Run function_matrix_all_genome.py to create a Jaccard matrix (based on Jaccard distances). There are two output files to this program: (1) a Jaccard matrix of distances, (2) a table showing the intersection, union, and calculation of Jaccard distances for each neighbourhood set. Alternatively, function_matrix.py can be run if you would like only non-redundant genomes to be considered.
 
 **python function_matrix_all_genome.py <functions_output_file>**
 
-17. Run cluster-tri_sign.R which uses the Jaccard matrix to cluster the neighbourhoods based on Jaccard distances into a Newick format tree.
+18. Run cluster-tri_sign.R which uses the Jaccard matrix to cluster the neighbourhoods based on Jaccard distances into a Newick format tree.
