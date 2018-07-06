@@ -6,7 +6,7 @@ Here is a general guide to the order in which to run scripts for the basic proce
 
 There are a set of tools available through HMMER to run in command line (hmmscan, hmmfetch, hmmpress) that allow me to (a) identify HMMs and (b) compile them all together in one file (as there may be more than one matching HMM) and (c) format it in such a way where I can scan for homologs to match my HMMs. This is also possible to be run simultaneously for multiple genes at the same time. In my thesis, licA, licB, licC, ppm, and cj1418 sequences were retrieved and inputted into HMMER to identify corresponding HMM matches and put together into one file so all matching homologs could be located (to be filtered later on)
 
-**hmmscan --domtblout name --cut_ga [hmmdb] [seqfile]**
+**hmmscan --domtblout output_name --cut_ga [hmmdb] [seqfile]**
 This scans for HMMs in the Pfam database for matches to your sequences file.
 
 --domtblout puts  in a table format
