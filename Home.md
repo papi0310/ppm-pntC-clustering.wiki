@@ -57,7 +57,7 @@ fasta_path is the folder containing fasta sequences for either complete, contig,
 
 **python file_motif_check.py [sequences_file] [output_filename]**
 
-9. Run protein_distances.py to retrieve distances between unique pairs of our genes of interest. Gene identifiers are identified from hmmscan output files (temp/ppm+pngc/70-CUTGA-OUT-{}) and used to locate the gene position in genome files (/research/gmh/GENOME_DB/gff-{}).
+9. Run protein_distances_no_ppm.py to retrieve distances between unique pairs of our genes of interest. Gene identifiers are identified from hmmscan output files (temp/ppm+pngc/70-CUTGA-OUT-{}) and used to locate the gene position in genome files (/research/gmh/GENOME_DB/gff-{}).
 
 **python protein_distances.py > [output_filename]**
 
