@@ -15,9 +15,9 @@ There are a set of tools available through HMMER to run in command line (hmmscan
 **hmmscan --domtblout [output_filename] --cut_ga [hmmdb] [seqfile]**
 This scans for HMMs in the Pfam database for matches to your sequences file.
 
---domtblout puts the file in a table format
---cut_ga uses gathering bit scores to set the threshold
-hmmdb is the database that needs to be specified (/research/gmh/GENOME_DB/Xfam/Pfam-A.hmm)
+--domtblout puts the file in a table format;
+--cut_ga uses gathering bit scores to set the threshold;
+hmmdb is the database that needs to be specified (/research/gmh/GENOME_DB/Xfam/Pfam-A.hmm);
 seqfile is the .faa file (with your fasta sequences) that must also be specified
 
 **hmmfetch -f [hmmdb] [listofHMMs] > [output_filename]**
