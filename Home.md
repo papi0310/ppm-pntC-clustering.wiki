@@ -12,18 +12,18 @@ Additional note: Some scripts require to be run with a pandas module. You will r
 
 There are a set of tools available through HMMER to run in command line (hmmscan, hmmfetch, hmmpress) that allow me to (a) identify HMMs and (b) compile them all together in one file (as there may be more than one matching HMM) and (c) format it in such a way where I can scan for homologs to match my HMMs. This is also possible to be run simultaneously for multiple genes at the same time. In my thesis, licA, licB, licC, ppm, and cj1418 sequences were retrieved and inputted into HMMER to identify corresponding HMM matches and put together into one file so all matching homologs could be located (to be filtered later on)
 
-**hmmscan --domtblout output_name --cut_ga [hmmdb] [seqfile]**
+**hmmscan --domtblout [output_filename] --cut_ga [hmmdb] [seqfile]**
 This scans for HMMs in the Pfam database for matches to your sequences file.
 
---domtblout puts  in a table format
+--domtblout puts the file in a table format
 --cut_ga uses gathering bit scores to set the threshold
 hmmdb is the database that needs to be specified (/research/gmh/GENOME_DB/Xfam/Pfam-A.hmm)
 seqfile is the .faa file (with your fasta sequences) that must also be specified
 
-**hmmfetch -f [hmmdb] [listofHMMs] > output_filename**
+**hmmfetch -f [hmmdb] [listofHMMs] > [output_filename]**
 This retrieves all the HMMs and compiles them in a file. You will need to create a file with a list of PFAM identifiers that you want included (which will be included in the previous output file).
 
-**hmmpress  output_filename**
+**hmmpress [output_filename]**
 This is a necessary step to be able to run the file you created from the step before with its list of HMMs to search for matching homologs.
 
 2. Run process_hmmscan.py to find homologs from complete, contig, and scaffold genome databases for your given HMMs. The output matches (files ending in .out) go to a previously named folder (temp/ppm+pngc/CUTGA-OUT-{}). It is not yet filtered at this point, except for an e-value threshold of --cut_ga.
@@ -44,7 +44,7 @@ This is a necessary step to be able to run the file you created from the step be
 
 6. Run compile_cluster_fasta_from_out.py to retrieve fasta sequences for our genes of interest by using the corresponding gene and genome identifiers from HMMER outputs generated and stored in (temp/ppm+pngc/70-CUTGA-OUT-{})folders.
 
-**python compile_cluster_fasta_from_out.py [outfile_path] [fasta_path] > output_filename**
+**python compile_cluster_fasta_from_out.py [outfile_path] [fasta_path] > [output_filename]**
 
 outfile_path is the 70% filtered hmmscan output results folder (/temp/ppm+pngc/70-CUTGA-out-{})
 fasta_path is the folder containing fasta sequences for either complete, contig, or scaffold genomes (/research/gmh/GENOME_DB/faa-{})
@@ -59,7 +59,7 @@ fasta_path is the folder containing fasta sequences for either complete, contig,
 
 9. Run protein_distances.py to retrieve distances between unique pairs of our genes of interest. Gene identifiers are identified from hmmscan output files (temp/ppm+pngc/70-CUTGA-OUT-{}) and used to locate the gene position in genome files (/research/gmh/GENOME_DB/gff-{}).
 
-**python protein_distances.py > output_filename**
+**python protein_distances.py > [output_filename]**
 
 10. Run python filter_closest.py to retrieve shortest distances between unique pairs that are ≤ 10 genes apart. You will need to add “#” to the first line of the distances file before running this script.
 
@@ -79,7 +79,7 @@ fasta_path is the folder containing fasta sequences for either complete, contig,
 
 14. Run functions.py in order to retrieve corresponding Pfams for the genes in our neighbourhood using our distance file. We use the distances file in order to establish the pairs of genes we would like included in our neighbourhoods (in our case, ppm and pntC that are no more than 10 genes apart). The gene identifiers from our distances file are used to determine their position in the genome (/research/gmh/GENOME_DB/gff-{}) and genes in between our two genes of interest, and around our two genes of interest are included in our neighbourhood. The boundaries to include on either side of the two genes may be specified (in our case, 10 genes on either side).
 
-**python functions.py [filter_closest_distances_file] --dist 10 --fill_between > output_filename**
+**python functions.py [filter_closest_distances_file] --dist 10 --fill_between > [output_filename]**
 
 15. Run functions_nr_check.py to filter the functions file to only include neighbourhoods of non-redundant genomes.
 
