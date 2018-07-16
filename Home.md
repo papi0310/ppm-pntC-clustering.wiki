@@ -30,7 +30,7 @@ This is a necessary step to be able to run the file you created from the step be
 
 **python process_hmmscan.py**
 
-3. Run filter_empties.py to remove any outputs files that are empty (no matches). Change the OUTPUTPATH as you necessary. 
+3. Run filter_empties.py to remove any outputs files that are empty (no matches). Change the OUTPUTPATH as necessary. 
 
 **python filter_empties.py**
 
