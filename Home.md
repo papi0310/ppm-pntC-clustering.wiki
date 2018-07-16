@@ -21,12 +21,12 @@ hmmdb is the database that needs to be specified (/research/gmh/GENOME_DB/Xfam/P
 seqfile is the .faa file (with your fasta sequences) that must also be specified
 
 **hmmfetch -f [hmmdb] [listofHMMs] > [output_filename]**
-This retrieves all the HMMs and compiles them in a file. You will need to create a file with a list of PFAM identifiers that you want included (which will be included in the previous output file).
+This retrieves all the HMMs and compiles them in a file. You will need to create a file with a list of PFAM identifiers that you want included (which will be included in the previous output file). Specifically, open the output file from the previous step, see what PFAM identifiers you want to include and compile them all in a list (example is cluster_list in /Vagabundo/monica/Proteins). 
 
 **hmmpress [output_filename]**
-This is a necessary step to be able to run the file you created from the step before with its list of HMMs to search for matching homologs.
+This is a necessary step to be able to run the file you created from the step before with its list of HMMs to search for matching homologs. You are running hmmpress on the output filename from the last step.
 
-2. Run process_hmmscan.py to find homologs from complete, contig, and scaffold genome databases for your given HMMs. The output matches (files ending in .out) go to a previously named folder (temp/ppm+pngc/CUTGA-OUT-{}). It is not yet filtered at this point, except for an e-value threshold of --cut_ga.
+2. Run process_hmmscan.py to find homologs from complete, contig, and scaffold genome databases for your given HMMs (change the SETNAME, TEMP_PATH, OUTPUT_DIR as necessary). The output matches (files ending in .out) go to a previously named folder (temp/ppm+pngc/CUTGA-OUT-{}). It is not yet filtered at this point, except for an e-value threshold of --cut_ga. You will need to open util.py and change the HMM_FILE to be the output_filename from hmmpress. Please keep in mind for the remainder of the scripts, you may need to change PPM_MATCH_LIST and PNGC_MATCH_LIST to be your two genes of interest. These are the default in my scripts, so remember to check this if you want them any different!!
 
 **python process_hmmscan.py**
 
